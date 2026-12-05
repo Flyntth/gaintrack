@@ -2,6 +2,7 @@ package com.gaintrack.api.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.gaintrack.api.enums.WorkoutStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -30,4 +31,8 @@ public class Workout {
     @OneToMany(mappedBy = "workout")
     @JsonManagedReference("workout-sets")
     private List<PerformedSet> performedSets;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private WorkoutStatus status =  WorkoutStatus.IN_PROGRESS;
 }
