@@ -24,4 +24,14 @@ public class WorkoutController {
     public Workout createWorkout(@RequestBody Workout workout) {
         return workoutService.createWorkout(workout);
     }
+
+    @PostMapping("/start")
+    public Workout startWorkout() {
+        return workoutService.startWorkout();
+    }
+
+    @PutMapping("/{id}/finish")
+    public Workout finishWorkout(@PathVariable Long id) {
+        return workoutService.finishWorkout(id);
+    }
 }
