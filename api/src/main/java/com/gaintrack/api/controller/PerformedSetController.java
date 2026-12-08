@@ -4,6 +4,7 @@ import com.gaintrack.api.dto.CreatePerformSetRequest;
 import com.gaintrack.api.model.PerformedSet;
 import com.gaintrack.api.service.PerformedSetService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,5 +29,11 @@ public class PerformedSetController {
     @PostMapping("/from-ids")
     public PerformedSet createPerformedSetFromIds (@Valid @RequestBody CreatePerformSetRequest request) {
         return performedSetService.createPerformedSetFromIds(request.workoutId(), request.exerciseId(), request.weight(), request.reps());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePerformedSet(@PathVariable Long id) {
+        performedSetService.deletePerformedSet(id);
+        return ResponseEntity.noContent().build();
     }
 }

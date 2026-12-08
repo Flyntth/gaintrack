@@ -44,4 +44,11 @@ public class PerformedSetService {
 
         return performedSetRepository.save(set);
     }
+
+    public void deletePerformedSet(Long id ) {
+        PerformedSet performedSet = performedSetRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("PerformedSet with id: " + id + " not found"));
+
+        performedSetRepository.delete(performedSet);
+    }
 }
