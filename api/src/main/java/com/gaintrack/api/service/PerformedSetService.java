@@ -45,6 +45,15 @@ public class PerformedSetService {
         return performedSetRepository.save(set);
     }
 
+    public PerformedSet updatePerformedSet(Long id, Double weight, Integer reps) {
+        PerformedSet performedSet = performedSetRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("PerformedSet with id: " + id + " not found"));
+
+        performedSet.setWeight(weight);
+        performedSet.setReps(reps);
+
+        return performedSetRepository.save(performedSet);
+    }
+
     public void deletePerformedSet(Long id ) {
         PerformedSet performedSet = performedSetRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("PerformedSet with id: " + id + " not found"));
