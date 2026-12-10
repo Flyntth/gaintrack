@@ -1,0 +1,279 @@
+/* ===== SYNTHWAVE THEME ===== */
+
+html {
+  background: #0d0221;
+  margin: 0;
+}
+
+/* Titres avec effet néon */
+h1,
+h2 {
+  font-family: "Orbitron", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #00f0ff, #ff00e5, #b14aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 18px rgba(255, 0, 229, 0.35);
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 1rem;
+}
+
+/* Listes = cartes avec bordure dégradée qui brille */
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+li {
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  background: rgba(26, 11, 61, 0.6);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(rgba(13, 2, 33, 0.8), rgba(13, 2, 33, 0.8)),
+    linear-gradient(90deg, #00f0ff, #ff00e5);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+li:hover {
+  transform: translateX(4px);
+  box-shadow: 0 0 20px rgba(255, 0, 229, 0.35);
+}
+
+/* Formulaires */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 1.2rem;
+  border-radius: 12px;
+  background: rgba(26, 11, 61, 0.4);
+  border: 1px solid rgba(177, 74, 255, 0.3);
+}
+
+input, select {
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;   /* ← ajoute cette ligne */
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background: #1a0b3d;
+  border: 1px solid #3d2a6d;
+  color: #f0e6ff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  border-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+input::placeholder {
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  color: #8a7aa8;
+}
+
+/* Boutons néon */
+button {
+  font-family: "Orbitron", sans-serif;
+  padding: 0.55rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff00e5, #b14aff);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 0, 229, 0.5);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(255, 0, 229, 0.8);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 0;
+}
+
+.app-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  margin: 0;
+  background: linear-gradient(90deg, #00f0ff, #ff00e5, #ff8a3d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 0, 229, 0.4);
+  letter-spacing: 4px;
+}
+
+.app-subtitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ff8a3d;
+  margin: 0.5rem 0 0;
+  text-shadow: 0 0 12px rgba(255, 138, 61, 0.5);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.badge-active {
+  background: rgba(0, 240, 255, 0.15);
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.badge-done {
+  background: rgba(177, 74, 255, 0.12);
+  color: #b14aff;
+  border: 1px solid rgba(177, 74, 255, 0.5);
+}
+
+.sets-list {
+  margin-top: 0.6rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(0, 240, 255, 0.3);
+}
+
+.sets-list li {
+  font-size: 0.9rem;
+  background: rgba(13, 2, 33, 0.4);
+  box-shadow: none;
+}
+
+.no-sets {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: #8a7aa8;
+  font-style: italic;
+}
+
+.delete-set-button {
+  background: transparent;
+  border: 1px solid rgba(255, 60, 120, 0.4);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.delete-set-button:hover {
+  opacity: 1;
+  border-color: rgba(255, 60, 120, 0.9);
+  box-shadow: 0 0 8px rgba(255, 60, 120, 0.6);
+  background: rgba(255, 60, 120, 0.1);
+}
+
+/* Mini-formulaire d'édition inline d'une série */
+.edit-set-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;   /* pas de fond propre */
+  border: none;              /* pas de bordure propre */
+  padding: 0;                /* pas de padding qui crée le 2e cadre */
+  box-shadow: none;
+}
+
+.edit-set-form input {
+  width: 70px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-family: inherit;
+}
+
+/* Retirer les flèches des input number (mode édition) */
+.edit-set-form input[type="number"]::-webkit-inner-spin-button,
+.edit-set-form input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.edit-set-form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.edit-set-form button {
+  background: transparent;
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  border-radius: 6px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.edit-set-form button:hover {
+  box-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+  border-color: rgba(0, 200, 255, 0.9);
+}
+
+.edit-set-button {
+  background: transparent;
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.edit-set-button:hover {
+  opacity: 1;
+  border-color: rgba(0, 200, 255, 0.9);
+  box-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+  background: rgba(0, 200, 255, 0.1);
+}

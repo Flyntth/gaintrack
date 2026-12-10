@@ -1,0 +1,6 @@
+<h2>Mes exercices</h2>
+<ul>
+  <li *ngFor="let exercise of exercises">
+    {{ muscleIcon(exercise.muscleGroup) }} {{ exercise.name }} — {{ exercise.muscleGroup }}
+  </li>
+</ul>

@@ -1,0 +1,89 @@
+<header class="app-header">
+  <h1 class="app-title">🌴 GAINTRACK 🌴</h1>
+  <p class="app-subtitle">🌇 Miami Muscle Club 🌴</p>
+</header>
+
+<h1>Mes workouts</h1>
+
+<ng-container *ngIf="activeWorkout$ | async as active; else noActive">
+  <p>Séance en cours : {{ active.date }}</p>
+  <button (click)="finishWorkout(active.id)">Terminer la séance</button>
+</ng-container>
+<ng-template #noActive>
+  <button (click)="startWorkout()">Démarrer une séance</button>
+</ng-template>
+
+<ul>
+  <li *ngFor="let workout of sortedWorkouts$ | async">
+    {{ workout.date }}
+    <span
+      class="badge"
+      [class.badge-active]="workout.status === 'IN_PROGRESS'"
+      [class.badge-done]="workout.status === 'FINISHED'"
+    >
+      {{ workout.status === 'IN_PROGRESS' ? '🟢 En cours' : '✅ Terminée' }}
+    </span>
+
+    <!-- Les séries de cette séance -->
+    <ul *ngIf="workout.performedSets.length > 0" class="sets-list">
+      <li *ngFor="let set of workout.performedSets">
+        <!-- Mode ÉDITION si cette série est celle en cours d'édition, sinon mode AFFICHAGE -->
+        <ng-container *ngIf="editingSetId === set.id; else displaySet">
+          <form [formGroup]="editForm" (ngSubmit)="saveEditedSet(set.id)" class="edit-set-form">
+            <input
+              type="number"
+              formControlName="weight"
+              placeholder="Poids (kg)"
+            />
+            <input
+              type="number"
+              formControlName="reps"
+              placeholder="Répétitions"
+            />
+            <button type="submit">✅</button>
+            <button type="button" (click)="cancelEditingSet()">✖️</button>
+          </form>
+        </ng-container>
+
+        <ng-template #displaySet>
+          {{ muscleIcon(set.exercise.muscleGroup) }} {{ set.exercise.name }} —
+          {{ set.weight }} kg x {{ set.reps }} reps
+          <button (click)="startEditingSet(set)" class="edit-set-button">
+            ✏️
+          </button>
+          <button
+            (click)="deletePerformedSet(set.id)"
+            class="delete-set-button"
+          >
+            🗑️
+          </button>
+        </ng-template>
+      </li>
+    </ul>
+    <p *ngIf="workout.performedSets.length === 0" class="no-sets">
+      Aucune série
+    </p>
+  </li>
+</ul>
+
+<app-exercise-list [exercises]="(exercises$ | async) ?? []"></app-exercise-list>
+
+<ng-container *ngIf="activeWorkout$ | async as active">
+  <h2>Ajouter une série</h2>
+  <form [formGroup]="setForm" (ngSubmit)="addPerformedSet(active.id)">
+    <select formControlName="exerciseId">
+      <option [ngValue]="null" disabled>-- Choisir un exercice --</option>
+      <option
+        *ngFor="let exercise of exercises$ | async"
+        [ngValue]="exercise.id"
+      >
+        {{ exercise.name }}
+      </option>
+    </select>
+
+    <input type="number" formControlName="weight" placeholder="Poids (kg)" />
+    <input type="number" formControlName="reps" placeholder="Répétitions" />
+
+    <button type="submit">Ajouter la série</button>
+  </form>
+</ng-container>

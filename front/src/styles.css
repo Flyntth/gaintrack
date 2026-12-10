@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #0d0221;
+}
+
+body {
+  padding: 2rem;
+  background-image:
+    radial-gradient(ellipse at top, #2a1052 0%, transparent 60%),
+    linear-gradient(180deg, #0d0221 0%, #1a0b3d 40%, #3d1a4d 70%, #5c2a4d 100%);
+  background-attachment: fixed;
+  color: #f0e6ff;
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.05rem;
+}
