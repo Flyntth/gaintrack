@@ -1,0 +1,59 @@
+/* Formulaire d'ajout de série */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 1.2rem;
+  border-radius: 12px;
+  background: rgba(26, 11, 61, 0.4);
+  border: 1px solid rgba(177, 74, 255, 0.3);
+}
+
+input, select {
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background: #1a0b3d;
+  border: 1px solid #3d2a6d;
+  color: #f0e6ff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  border-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+input::placeholder {
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  color: #8a7aa8;
+}
+
+button {
+  font-family: "Orbitron", sans-serif;
+  padding: 0.55rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff00e5, #b14aff);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 0, 229, 0.5);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(255, 0, 229, 0.8);
+}
+
+button:active {
+  transform: translateY(0);
+}

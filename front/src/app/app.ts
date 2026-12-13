@@ -4,12 +4,17 @@ import { Exercise, ExerciseService } from './services/exercise';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { map, Observable } from 'rxjs';
-import { PerformedSet, PerformedSetsService } from './services/performed-sets';
+import {
+  CreatePerformedSetRequest,
+  PerformedSet,
+  PerformedSetsService,
+} from './services/performed-sets';
 import { ExerciseList } from './exercise-list/exercise-list';
+import { AddSetForm } from './add-set-form/add-set-form';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, ReactiveFormsModule, ExerciseList],
+  imports: [CommonModule, ReactiveFormsModule, ExerciseList, AddSetForm],
   standalone: true,
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -80,26 +85,18 @@ export class App implements OnInit {
     });
   }
 
-  setForm = new FormGroup({
-    exerciseId: new FormControl<number | null>(null),
-    weight: new FormControl<number | null>(null),
-    reps: new FormControl<number | null>(null),
-  });
-
   editForm = new FormGroup({
     weight: new FormControl<number | null>(null),
     reps: new FormControl<number | null>(null),
   });
 
-  addPerformedSet(workoutId: number): void {
-    const { exerciseId, weight, reps } = this.setForm.value;
-    if (!exerciseId || !weight || !reps) {
-      return;
-    }
+  addPerformedSet(
+    workoutId: number,
+    data: Omit<CreatePerformedSetRequest, 'workoutId'>,
+  ): void {
     this.performedSetsService
-      .createPerformedSet({ workoutId, exerciseId, weight, reps })
+      .createPerformedSet({ workoutId, ...data })
       .subscribe(() => {
-        this.setForm.reset();
         this.workoutService.loadWorkouts();
       });
   }

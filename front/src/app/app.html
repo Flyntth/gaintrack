@@ -69,21 +69,8 @@
 <app-exercise-list [exercises]="(exercises$ | async) ?? []"></app-exercise-list>
 
 <ng-container *ngIf="activeWorkout$ | async as active">
-  <h2>Ajouter une série</h2>
-  <form [formGroup]="setForm" (ngSubmit)="addPerformedSet(active.id)">
-    <select formControlName="exerciseId">
-      <option [ngValue]="null" disabled>-- Choisir un exercice --</option>
-      <option
-        *ngFor="let exercise of exercises$ | async"
-        [ngValue]="exercise.id"
-      >
-        {{ exercise.name }}
-      </option>
-    </select>
-
-    <input type="number" formControlName="weight" placeholder="Poids (kg)" />
-    <input type="number" formControlName="reps" placeholder="Répétitions" />
-
-    <button type="submit">Ajouter la série</button>
-  </form>
+  <app-add-set-form
+    [exercises]="(exercises$ | async) ?? []"
+    (addSet)="addPerformedSet(active.id, $event)"
+  ></app-add-set-form>
 </ng-container>

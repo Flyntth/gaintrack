@@ -1,0 +1,14 @@
+<h2>Ajouter une série</h2>
+<form [formGroup]="setForm" (ngSubmit)="addPerformedSet()">
+  <select formControlName="exerciseId">
+    <option [ngValue]="null" disabled>-- Choisir un exercice --</option>
+    <option *ngFor="let exercise of exercises" [ngValue]="exercise.id">
+      {{ exercise.name }}
+    </option>
+  </select>
+
+  <input type="number" formControlName="weight" placeholder="Poids (kg)" />
+  <input type="number" formControlName="reps" placeholder="Répétitions" />
+
+  <button type="submit">Ajouter la série</button>
+</form>
